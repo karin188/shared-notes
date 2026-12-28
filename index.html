@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الملاحظات المشتركة</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f7f4ef;margin:0;padding:20px;}
+.card{background:#fff;border-radius:12px;padding:16px;max-width:500px;margin:0 auto 16px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+textarea{width:100%;box-sizing:border-box;min-height:70px;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;}
+button{margin-top:8px;background:#6b1d2a;color:#fff;border:0;padding:10px 20px;border-radius:8px;font-size:16px;cursor:pointer;}
+.note{border-bottom:1px solid #eee;padding:10px 0;}
+.note:last-child{border-bottom:0;}
+#status{color:#a00;text-align:center;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>الملاحظات المشتركة</h2>
+  <textarea id="text" placeholder="اكتبي ملاحظة..."></textarea>
+  <button onclick="addNote()">إضافة</button>
+</div>
+<div class="card" id="list">جاري التحميل...</div>
+<p id="status"></p>
+<script>
+const API_BASE = ""; // بنحط رابط الـ Worker هون لاحقاً
+async function loadNotes() {
+  try {
+    const res = await fetch(API_BASE + "/api/notes");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const notes = await res.json();
+    const list = document.getElementById("list");
+    list.innerHTML = notes.length ? "" : "ما في ملاحظات بعد.";
+    notes.forEach(n => {
+      const div = document.createElement("div");
+      div.className = "note";
+      div.textContent = n.text;
+      list.appendChild(div);
+    });
+  } catch (e) {
+    document.getElementById("status").textContent = "ما قدرنا نجيب الملاحظات: " + e.message;
+  }
+}
+async function addNote() {
+  const text = document.getElementById("text").value.trim();
+  if (!text) return;
+  try {
+    const res = await fetch(API_BASE + "/api/notes", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text})
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    document.getElementById("text").value = "";
+    loadNotes();
+  } catch (e) {
+    document.getElementById("status").textContent = "ما انضافت الملاحظة: " + e.message;
+  }
+}
+loadNotes();
+</script>
+</body>
+</html>
