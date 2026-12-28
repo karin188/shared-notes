@@ -1,0 +1,8 @@
+name = "shared-notes-api"
+main = "worker/index.js"
+compatibility_date = "2024-09-23"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shared-notes-db"
+database_id = "7eef2f42-06a4-444e-9284-507a3866fd30"
