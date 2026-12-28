@@ -23,7 +23,7 @@ button{margin-top:8px;background:#6b1d2a;color:#fff;border:0;padding:10px 20px;b
 <div class="card" id="list">جاري التحميل...</div>
 <p id="status"></p>
 <script>
-const API_BASE = ""; // بنحط رابط الـ Worker هون لاحقاً
+const API_BASE = "https://shared-notes-api.malakmalak1882004.workers.dev"; // بنحط رابط الـ Worker هون لاحقاً
 async function loadNotes() {
   try {
     const res = await fetch(API_BASE + "/api/notes");
